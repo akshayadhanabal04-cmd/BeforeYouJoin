@@ -1,0 +1,19 @@
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+*.db
+Private backups/
+Originals/
+Examples/
+vendor/
+media/
+uploads/
+backups/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+*.zip
+.vercel/

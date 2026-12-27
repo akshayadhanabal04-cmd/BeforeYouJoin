@@ -1,0 +1,125 @@
+BEFOREYOUJOIN   /   PHASES 1–4   /   LOCAL RECOVERY
+Windows • Python 3.10 or newer • No pip installation needed
+
+1   KEEP YOUR ORIGINAL FOLDER
+    Stop the old BeforeYouJoin servers with Ctrl+C in each terminal.
+    Keep any open guest tabs if you still need their contents. Unsaved
+    work in the browser cannot be copied from a database.
+    Leave the original folder and downloaded ZIP intact.
+
+2   RUN THE ZIP DIRECTLY
+    Save BYJ-Restore.zip in Downloads. Run this in PowerShell
+        python "$HOME\Downloads\BYJ-Restore.zip"
+
+    Python unpacks and checks the files under your Windows profile in
+    BeforeYouJoin-Restored. The same command starts that copy on later
+    runs without replacing the database or source files. You can also
+    open the restored folder and double-click START.cmd to start it.
+    Keep your private recovery folder local. Never share it after import.
+
+    If you already extracted the ZIP manually to a separate, empty
+    folder, run python .\Start.py in that folder instead. Pick one
+    working copy to avoid splitting your saved cases across folders.
+
+    Use this launcher first. Running BeforeYouJoin.py directly in an
+    empty folder creates a blank database and skips the import prompt.
+
+3   BRING YOUR DATA ACROSS
+    Press Enter if the old folder shown is correct
+        D:\BeforeYouJoinFresh\BeforeYouJoinFresh
+    Otherwise paste the folder containing your old BeforeYouJoin.sqlite3.
+    Select a folder on your own computer that you trust.
+
+    Check the number of accounts, saved cases and active administrators
+    before you confirm. Counts cover all accounts. If you expected cases
+    and see zero, answer N. Check another old project folder and restart.
+    The small .usage.sqlite3 file contains usage counts, not investigations.
+
+    Answer Y to make a separate working copy of the database and its
+    usage log when present. Answer Y again only if you want to copy your
+    private .env locally for Gemini. Keys are never printed by the launcher.
+    Do not share the extracted folder after import or upload it to Git.
+    The ZIP itself contains no local accounts, investigations or API keys.
+
+    NEW starts with no existing accounts or cases. Use it only for a
+    separate blank demo. The launcher will ask you to create an admin.
+
+4   CHECK THE RECOVERED SITE
+    Keep the terminal open. Use only port 8026 for this copy.
+    Sign in with your existing login. Click New investigation.
+    Check for the words “Phase 4 · Recovery” above the form.
+
+    http://127.0.0.1:8026/account/sign-in/   Sign in
+    http://127.0.0.1:8026/account/           Personal dashboard
+    http://127.0.0.1:8026/review/            Investigation workspace
+    http://127.0.0.1:8026/review/#history    My cases
+    http://127.0.0.1:8026/overview/          Admin dashboard for superusers
+    http://127.0.0.1:8026/admin/             Django administration for staff
+
+    After the first import, START.cmd opens the recovery database. New
+    changes stay in this folder. They do not sync with your original.
+    Press Ctrl+C to stop. To try a different backup, extract the untouched
+    ZIP to another new folder. Never merge two running project folders.
+
+WHERE THE FEATURES ARE
+
+    Review details opens the company, sender, recruiter, independent job
+    ID, reference domain and assessment deadline fields. Upload email
+    or image also accepts PDF and plain text. Correct OCR text if needed.
+    Public vacancy lookup is optional and contacts the selected board.
+
+    Investigate opens a report. Payment, original documents, training,
+    pay, service bonds, exit charges and notice checks appear when relevant.
+    Use Add evidence on the same report to compare messages over time.
+    Choose Save to account to keep a report. Sign in with the same username
+    to see it later. The admin overview shows aggregate counts.
+
+    Company reputation opens the optional research panel. Enter the
+    employer name for manual AmbitionBox, Glassdoor and Indeed links.
+    Manual links open Google and need no Brave key. Automatic search needs
+    BRAVE_SEARCH_API_KEY. The notes panel is separate from saved cases.
+
+    Gemini controls require a superuser and a configured GEMINI_API_KEY.
+    One Gemini key supports standard and three-specialist modes. Specialist
+    mode can use three requests plus retries. Review the preview first.
+    For a local trial, uncheck Gemini and public lookup. No key is needed.
+
+QUICK LOCAL CHECK
+
+    Paste the first line below. Click Investigate. Click Add evidence on
+    the resulting report, paste the second line and click Update report.
+
+    HR offered a salary of ₹6 LPA from day one. No bond. Notice period: 30 days.
+    Salary: ₹4 LPA. Service bond: 2 years. Exit penalty: ₹50,000. Notice period: 90 days.
+
+    Look for Offer details, Terms to check and Evidence timeline. The
+    Examples folder includes two test messages and an earlier scenario
+    review. The scenario review describes the older Preflight release.
+
+IF SOMETHING LOOKS WRONG
+
+    Only see Stripe or no recovery label? Open the exact /review/ URL above.
+    The earlier screenshot matches the Fresh form. A matching file hash
+    alone cannot tell which server sent a page.
+    If startup reports a busy database, stop the old app cleanly. Preserve
+    all database files including side files. Do not delete them.
+    If you imported a database without an active administrator, the
+    launcher offers to create one in the recovery folder.
+    Keep the original installation as your fallback. To return to it,
+    stop the recovery server and launch the original from its own folder.
+
+WHAT IS PROVIDED
+
+    BeforeYouJoin.py contains the cumulative Phase 4 code, with visible
+    shortcuts, a version label and separate recovery port and cookies.
+    The recovery changes leave the analysis logic and data schema intact.
+    Start.py and START.cmd are the recovery launchers. The vendor folder
+    contains the Python dependencies, including asgiref 3.11.1 for Python
+    3.10 compatibility. Browser assets and OCR data are embedded in the app.
+
+    Originals contains the unchanged Preflight and Protection snapshots
+    matching the sizes of your earlier backup and Phase 2 files, plus the
+    original Phase 3 and Phase 4 scripts. They are references. Use the
+    launcher in the top folder, not the scripts under Originals.
+    SHA256SUMS.txt records file checksums. See VERIFICATION.txt for tests.
+    This is for local use. No Phase 5 changes or public deployment.

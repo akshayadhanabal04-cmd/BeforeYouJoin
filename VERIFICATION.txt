@@ -1,0 +1,34 @@
+BeforeYouJoin recovery   /   27 December 2026
+
+Source comparison
+  The supplied Phase 3 script matched the separate Phase 3 archive.
+  The Phase 4 script matched the previous consolidated ZIP and the
+  SHA-256 shown for both local scripts in the PowerShell screenshot.
+  Fresh, Specialists, Admin, Preflight, Protection, Phase 3 and Phase 4
+  were compared for missing Python function and class names. No names
+  were lost between those milestones. This check alone cannot establish
+  that all behavior is identical.
+
+Tests with temporary data
+  Original Phase 3     80 passed
+  Original Phase 4     85 passed
+  Recovery version     86 passed, including a new navigation test
+  Django system checks and bundled asset integrity passed.
+
+  Local Chromium checks included signing into a copied Phase 3 account,
+  opening its saved case, viewing the admin overview and Django admin,
+  displaying all three employer links, comparing two sets of offer terms,
+  saving a second case and checking narrow-screen company research.
+  The original test database and configuration remained unchanged.
+  Separate launcher checks included refusing invalid sources, skipping
+  .env import, refusing to overwrite and opening an existing recovery copy.
+
+Reproduce checks from the top folder in PowerShell on a clean extraction
+  python -B -S -X utf8 BeforeYouJoin.py --check
+  python -B -S -X utf8 BeforeYouJoin.py --test
+
+Scope
+  Python 3.12 on Linux, bundled dependencies and fictional data.
+  No Windows machine or private user database was available for testing.
+  External services used mocks. No live Gemini, Brave or vacancy searches
+  were made. Local findings cannot establish a recruiter's identity.
